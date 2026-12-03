@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GUDU MC - Cart | Complete Your Order</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fdf2d8;background-image:radial-gradient(#fde68a 1px,transparent 1px);background-size:22px 22px;padding-bottom:30px}
+.pixel{font-family:'Courier New',monospace;font-weight:900;letter-spacing:1px}
+.top{background:#fff;border-bottom:3px solid #000;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;position:sticky;top:0;z-index:10}
+.top .links{display:flex;gap:18px;align-items:center;font-size:12px;font-weight:900;letter-spacing:1px}
+.top .links span{cursor:pointer}
+.logo{font-size:22px;font-weight:900;line-height:0.9;text-align:center}
+.logo i{color:#ff2e9a;font-style:normal}.logo em{color:#facc15;font-style:normal}
+.top .cartBtn{background:#facc15;border:3px solid #000;padding:7px 10px;border-radius:6px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #000}
+.banner{background:#facc15;border:3px solid #000;margin:14px 14px 0;border-radius:8px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative}
+.banner h1{font-family:'Courier New',monospace;font-size:44px;letter-spacing:2px;text-shadow:3px 3px 0 rgba(255,255,255,.6)}
+.banner h1 span{color:rgba(255,255,255,.45);font-size:60px;position:absolute;left:110px;top:4px}
+.banner p{font-weight:900;font-size:12px;letter-spacing:2px;margin-top:2px}
+.banner img{height:110px;image-rendering:pixelated;z-index:2}
+.wrap{display:grid;grid-template-columns:1fr 320px;gap:14px;padding:14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}.banner h1{font-size:28px}}
+.card{background:#fff;border:3px solid #000;border-radius:8px;padding:14px}
+.card h3{font-family:'Courier New',monospace;font-size:14px;letter-spacing:1px}
+.item{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:2px solid #eee}
+.item img{width:64px;height:64px;border:2px solid #000;border-radius:8px;image-rendering:pixelated}
+.item .info{flex:1}
+.item .info b{font-family:'Courier New',monospace;font-size:12px}
+.item .info b.gold{color:#f59e0b}.item .info b.purple{color:#a855f7}
+.item .info p{font-size:12px;color:#f97316;font-weight:900;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border:2px solid #000;background:#fff;font-weight:900;cursor:pointer;font-size:16px}
+.qty b{font-size:14px}
+.qty .x{width:28px;height:28px;border:2px solid #000;background:#fff;cursor:pointer;font-weight:900}
+.bonus{background:#00e676;border:3px solid #000;border-radius:8px;padding:12px;margin-top:14px;color:#fff}
+.bonus .row{display:flex;justify-content:space-between;align-items:center}
+.bonus b{font-family:'Courier New',monospace;font-size:12px;color:#111}
+.bonus span{font-size:10px;font-weight:900;color:#111;background:#fff;padding:3px 7px;border-radius:20px}
+.bonus .bar{height:8px;background:rgba(0,0,0,.25);border-radius:20px;margin-top:10px;overflow:hidden}
+.bonus .bar i{display:block;height:100%;width:100%;background:#fff}
+.bonus p{font-size:11px;font-weight:800;margin-top:8px;color:#fff}
+.summary{margin-top:14px}
+.sumRow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:13px}
+.sumRow img{width:32px;height:32px;border:1px solid #000;border-radius:6px}
+.sumRow small{font-size:11px;color:#888}
+.side{background:#fff;border:3px solid #000;border-radius:10px;padding:14px;height:fit-content;position:sticky;top:70px}
+.side h3{font-family:'Courier New',monospace;font-size:12px}
+.promo{display:flex;gap:6px;margin:12px 0}
+.promo input{flex:1;padding:10px;border:2px solid #000;border-radius:6px;font-weight:700;outline:none}
+.promo button{background:#111;color:#fff;border:2px solid #000;padding:10px 14px;border-radius:6px;font-weight:900;cursor:pointer}
+.check{font-size:11px;color:#666;line-height:1.5;margin:8px 0;display:flex;gap:8px}
+.check input{width:16px;height:16px;accent-color:#111}
+.payBtn{width:100%;background:#e5e7eb;border:3px solid #000;padding:13px;border-radius:8px;font-weight:900;font-size:13px;cursor:pointer;margin-top:10px}
+.payBtn.active{background:#22c55e;color:#fff}
+.payBtn:disabled{opacity:.6;cursor:not-allowed}
+.payIcons{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.payIcons span{border:1px solid #ddd;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:800}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#111;color:#fff;padding:11px 16px;border-radius:30px;font-weight:800;font-size:13px;z-index:99;display:none}
+</style>
+</head>
+<body>
+<div class="top"><div class="links"><span onclick="goHome()">VOUCHER</span><span onclick="goHome()">STORE</span></div><div class="logo">GUDU<br><i>MC</i> <em>★</em></div><div class="links"><span>CAREERS</span><span>CHANGELOG</span><button class="cartBtn" onclick="toast('🛒 Cart me '+cart.length+' items hai!')">🛒 <span id="cartCount">2</span></button></div></div>
+
+<div class="banner"><div><h1>CART <span>CART</span></h1><p>COMPLETE YOUR ORDER</p></div><img src="https://mc-heads.net/body/Steve/150" alt="Gudu"></div>
+
+<div class="wrap">
+<div>
+<div class="card"><h3>YOUR ITEMS</h3><div id="items"></div></div>
+
+<div class="bonus"><div class="row"><div style="display:flex;gap:10px;align-items:center"><img src="https://picsum.photos/50/50?random=99" style="width:44px;height:44px;border:2px solid #000;border-radius:8px"><b>X3 GUDUBOX</b></div><span>UNLOCKED!</span></div><div class="bar"><i></i></div><p>✓ BONUS REWARD ADDED TO CART FOR FREE!</p></div>
+
+<div class="card summary"><h3>ORDER SUMMARY</h3><div id="summaryList"></div><div class="sumRow" style="border:0"><b>SUBTOTAL</b><b id="subTotal">₹0</b></div></div>
+</div>
+
+<div class="side">
+<h3>PROMO CODE</h3>
+<div class="promo"><input id="promoInput" placeholder="ENTER CODE — try GUDU100"><button onclick="applyPromo()">APPLY</button></div>
+<p id="promoMsg" style="font-size:12px;color:#16a34a;font-weight:800;display:none">✅ Promo lag gaya! -₹200 OFF!</p>
+<div class="sumRow"><span>SUBTOTAL</span><b id="sideSub">₹0</b></div>
+<div class="sumRow"><span>X3 GUDUBOX (BONUS)</span><b style="color:#22c55e">FREE</b></div>
+<div class="sumRow" id="discountRow" style="display:none"><span>DISCOUNT (GUDU100)</span><b style="color:#ef4444">-₹200</b></div>
+<div class="sumRow" style="font-size:16px"><b>TOTAL</b><b id="grandTotal">₹0</b></div>
+<label class="check"><input type="checkbox" id="c1" onchange="checkPay()"> I ACCEPT THE TERMS OF SERVICE AND PRIVACY POLICY.</label>
+<label class="check"><input type="checkbox" id="c2" onchange="checkPay()"> I ACKNOWLEDGE THE VIRTUAL ITEM REFUND POLICY AND WAIVE MY RIGHT TO WITHDRAWAL.</label>
+<button class="payBtn" id="payBtn" disabled onclick="payNow()">PURCHASE & PAY →</button>
+<div class="payIcons"><span>VISA</span><span>Mastercard</span><span>UPI</span><span>Paytm</span></div>
+<p style="font-size:10px;color:#888;text-align:center;margin-top:10px">🔒 Secure Payment • Instant Delivery in-game • /claim likho!</p>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+let cart=[
+ {id:1,name:"GUDU EMPEROR PACK",cls:"gold",price:1199,img:"https://mc-heads.net/avatar/Notch/100",qty:1},
+ {id:2,name:"RANGA GOAT PACK",cls:"purple",price:599,img:"https://mc-heads.net/avatar/Alex/100",qty:1},
+];
+let discount=0;
+function toast(m){let t=document.getElementById("toast");t.innerText=m;t.style.display="block";setTimeout(()=>t.style.display="none",3000);}
+function goHome(){toast("🏠 GUDU MC Store pe wapas ja rahe ho!");}
+function render(){
+ let items=document.getElementById("items");
+ items.innerHTML=cart.map(c=>`<div class="item"><img src="${c.img}"><div class="info"><b class="${c.cls}">${c.name}</b><p>₹${c.price.toLocaleString("en-IN")} INR</p><small style="font-size:11px;color:#888">GUDU MC • Instant Delivery</small></div><div class="qty"><button onclick="changeQty(${c.id},-1)">−</button><b>${c.qty}</b><button onclick="changeQty(${c.id},1)">+</button><button class="x" onclick="removeItem(${c.id})">✕</button></div></div>`).join("");
+ if(cart.length===0) items.innerHTML=`<p style="padding:20px;text-align:center">Cart khali hai! <button onclick="addDemo()" style="background:#111;color:#fff;border:0;padding:8px 12px;border-radius:20px;margin-left:6px">+ Item Add Karo</button></p>`;
+ let sub=cart.reduce((a,c)=>a+c.price*c.qty,0);
+ document.getElementById("subTotal").innerText="₹"+sub.toLocaleString("en-IN");
+ document.getElementById("sideSub").innerText="₹"+sub.toLocaleString("en-IN");
+ let total=sub-discount; if(total<0) total=0;
+ document.getElementById("grandTotal").innerText="₹"+total.toLocaleString("en-IN");
+ document.getElementById("cartCount").innerText=cart.reduce((a,c)=>a+c.qty,0);
+ document.getElementById("summaryList").innerHTML=cart.map(c=>`<div class="sumRow"><div style="display:flex;gap:10px;align-items:center"><img src="${c.img}"><div><b style="font-size:12px">${c.name}</b><br><small>QUANTITY: ${c.qty}</small></div></div><b>₹${(c.price*c.qty).toLocaleString("en-IN")}</b></div>`).join("");
+ document.getElementById("discountRow").style.display=discount?"flex":"none";
+ checkPay();
+}
+function changeQty(id,d){let it=cart.find(c=>c.id===id);if(!it)return;it.qty+=d;if(it.qty<1)it.qty=1;render();}
+function removeItem(id){cart=cart.filter(c=>c.id!==id);render();toast("🗑️ Item hata diya!");}
+function addDemo(){cart.push({id:Date.now(),name:"VIP RANK",cls:"gold",price:199,img:"https://mc-heads.net/avatar/Steve/100",qty:1});render();}
+function applyPromo(){
+ let v=document.getElementById("promoInput").value.trim().toUpperCase();
+ if(v==="GUDU100"){discount=200;document.getElementById("promoMsg").style.display="block";document.getElementById("promoMsg").innerText="✅ GUDU100 lag gaya! -₹200 OFF!";render();toast("🎉 Promo lag gaya! ₹200 bach gaye!");}
+ else if(v==="GUDU50"){discount=100;document.getElementById("promoMsg").style.display="block";document.getElementById("promoMsg").innerText="✅ GUDU50 lag gaya! -₹100 OFF!";render();toast("🎉 Promo lag gaya!");}
+ else {document.getElementById("promoMsg").style.display="block";document.getElementById("promoMsg").style.color="#dc2626";document.getElementById("promoMsg").innerText="❌ Galat code! Try karo: GUDU100";toast("❌ Galat code! GUDU100 try karo!");}
+}
+function checkPay(){
+ let ok=document.getElementById("c1").checked && document.getElementById("c2").checked && cart.length>0;
+ let btn=document.getElementById("payBtn");btn.disabled=!ok;btn.classList.toggle("active",ok);
+ btn.innerText=ok?"PURCHASE & PAY → ₹"+document.getElementById("grandTotal").innerText:"PURCHASE & PAY →";
+}
+function payNow(){
+ let total=document.getElementById("grandTotal").innerText.replace(/[^0-9]/g,"");
+ let upi=`upi://pay?pa=gudumc@upi&pn=Gudu%20MC&am=${total}&cu=INR&tn=GuduMC%20Cart`;
+ toast("💳 UPI khul raha hai — ₹"+total+" pay karo!");
+ window.location.href=upi;
+ setTimeout(()=>toast("✅ Payment ke baad game me /claim likho — Pack mil jayega!"),1500);
+}
+render();
+</script>
+</body>
+</html>
