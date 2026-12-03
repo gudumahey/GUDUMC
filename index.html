@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GUDU MC - Play.GuduMC.fun | Minecraft Server</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fde68a;background-image:radial-gradient(#fbbf24 1px,transparent 1px);background-size:22px 22px;min-height:100vh;padding:14px;padding-bottom:30px}
+.pixel{font-family:'Press Start 2P',monospace}
+.top{background:#111;color:#fff;border:3px solid #000;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:6px 6px 0 #000}
+.top b{font-size:16px;letter-spacing:1px}.top b span{color:#22c55e}
+.top small{font-size:11px;color:#a3a3a3}
+.top button{background:#22c55e;color:#fff;border:2px solid #000;padding:8px 14px;border-radius:8px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #000}
+.hero{background:#22c55e;border:3px solid #000;border-radius:16px;padding:18px;margin-top:14px;text-align:center;box-shadow:6px 6px 0 #000;position:relative;overflow:hidden}
+.hero h1{font-family:'Press Start 2P',monospace;font-size:22px;color:#fff;text-shadow:3px 3px 0 #000;line-height:1.4}
+.hero p{color:#dcfce7;font-size:13px;margin-top:10px}
+.ipBox{background:#fff;border:3px solid #000;border-radius:10px;display:flex;margin:14px auto 0;max-width:420px;overflow:hidden}
+.ipBox input{flex:1;border:0;padding:12px;font-weight:900;font-size:14px;outline:none}
+.ipBox button{background:#111;color:#fff;border:0;padding:0 16px;font-weight:900;cursor:pointer}
+.online{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.online span{background:#111;color:#fff;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:800}
+.online span i{color:#22c55e}
+.wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border:3px solid #000;border-radius:14px;padding:14px;box-shadow:6px 6px 0 #000}
+.card h3{font-family:'Press Start 2P',monospace;font-size:11px;border-left:6px solid #facc15;padding-left:8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mode{border:3px solid #000;border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
+.mode img{width:100%;height:110px;object-fit:cover;display:block;image-rendering:pixelated}
+.mode .lbl{padding:8px 10px;background:#111;color:#fff}
+.mode .lbl b{font-family:'Press Start 2P',monospace;font-size:10px}
+.mode .lbl small{font-size:10px;color:#a3a3a3;display:block;margin-top:4px}
+.mode.active{outline:4px solid #22c55e;outline-offset:2px}
+.mode .tag{position:absolute;top:8px;left:8px;background:#22c55e;color:#fff;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:900}
+.mode .tag.soon{background:#f97316}
+.recent{margin-top:12px}
+.pur{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed #e5e5e5}
+.pur img{width:44px;height:44px;image-rendering:pixelated;border:2px solid #000;border-radius:8px}
+.pur b{font-size:13px}.pur small{font-size:11px;color:#666}
+.pur span{margin-left:auto;font-weight:900;font-size:12px;color:#22c55e}
+.pkg{background:#111;color:#fff;border:3px solid #000;border-radius:14px;padding:14px;margin-top:14px;box-shadow:6px 6px 0 #facc15;position:relative;overflow:hidden}
+.pkg .sale{position:absolute;top:0;right:0;background:#facc15;color:#000;padding:6px 10px;font-size:11px;font-weight:900;border-radius:0 0 0 10px}
+.pkg h2{font-family:'Press Start 2P',monospace;font-size:16px;color:#facc15}
+.pkg p{font-size:12px;color:#a3a3a3;margin:8px 0}
+.pkgGrid{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;margin-top:12px}
+@media(max-width:600px){.pkgGrid{grid-template-columns:1fr}}
+.skinBox{background:#222;border-radius:10px;display:flex;justify-content:center;padding:10px}
+.skinBox img{height:180px;image-rendering:pixelated}
+.pkgList{font-size:12px}
+.pkgList div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #333}
+.pkgList div span:last-child{background:#facc15;color:#000;padding:2px 7px;border-radius:10px;font-weight:900;font-size:11px}
+.priceRow{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.priceRow b{font-size:22px;color:#facc15}.priceRow small{font-size:11px;color:#888;text-decoration:line-through;display:block}
+.buyBtn{background:#facc15;color:#000;border:3px solid #000;padding:12px 22px;border-radius:8px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #000}
+.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.shopItem{border:2px solid #000;border-radius:10px;padding:10px;text-align:center;cursor:pointer;background:#fff}
+.shopItem span{font-size:28px;display:block}.shopItem b{font-size:12px}.shopItem p{font-size:11px;color:#666}
+.shopItem.active{outline:3px solid #facc15}
+.voucher{background:#ff2e9a;border:3px solid #000;border-radius:14px;padding:16px;margin-top:14px;box-shadow:6px 6px 0 #000;color:#fff;position:relative;overflow:hidden}
+.voucher h2{font-family:'Press Start 2P',monospace;font-size:16px;line-height:1.4}
+.voucher p{font-size:12px;margin:8px 0;opacity:.9}
+.voucher input{width:100%;padding:12px;border:3px solid #000;border-radius:8px;margin-top:8px;font-weight:700;font-size:13px;outline:none}
+.voucher button{width:100%;background:#fff;color:#ff2e9a;border:3px solid #000;padding:12px;border-radius:8px;font-weight:900;margin-top:10px;cursor:pointer;box-shadow:3px 3px 0 #000}
+.voucher img{position:absolute;right:-10px;bottom:-10px;height:140px;image-rendering:pixelated}
+.catBtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.catBtns button{border:2px solid #000;padding:8px 14px;border-radius:20px;font-weight:900;background:#fff;cursor:pointer;font-size:12px}
+.catBtns button.active{background:#111;color:#fff}
+.cart{background:#f8fafc;border:2px dashed #000;border-radius:10px;padding:10px;margin-top:12px;font-size:12px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#111;color:#fff;padding:11px 16px;border-radius:30px;font-weight:800;font-size:13px;z-index:99;display:none;max-width:92%;text-align:center}
+.footer{text-align:center;font-size:11px;color:#92400e;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="top"><div><b>GUDU <span>MC</span></b><br><small>Best Minecraft Server • 1.20 - 1.21</small></div><button onclick="copyIP()">📋 COPY IP</button></div>
+
+<div class="hero"><h1>GUDU MC<br>PLAY • FIGHT • WIN!</h1><p>Anarchy • Practice • SkyWars • Survival — Sab ek jagah! 500+ Players Online!</p><div class="ipBox"><input id="serverIP" value="play.gudumc.fun" readonly><button onclick="copyIP()">COPY</button></div><div class="online"><span><i>●</i> <b id="onlineCount">487</b> Players Online</span><span>🟢 Server Online</span><span>⚡ Lag Free • 20 TPS</span><span>🇮🇳 India Host</span></div></div>
+
+<div class="wrap">
+<div>
+<div class="card"><h3>SELECT GAME MODE</h3><p style="font-size:12px;color:#666;margin-top:6px">Mode pe click karo — IP copy ho jayega!</p><div class="modes">
+<div class="mode active" onclick="selectMode(this,'ANARCHY')"><span class="tag">🔥 MOST PLAYED</span><img src="https://picsum.photos/400/200?random=11"><div class="lbl"><b>ANARCHY</b><small>CLICK TO ENTER SERVER • No Rules!</small></div></div>
+<div class="mode" onclick="selectMode(this,'PRACTICE')"><span class="tag">⚔️ NEW</span><img src="https://picsum.photos/400/200?random=22"><div class="lbl"><b>PRACTICE</b><small>CLICK TO ENTER SERVER • 1v1 PvP</small></div></div>
+<div class="mode" onclick="selectMode(this,'SURVIVAL')"><span class="tag soon">COMING SOON</span><img src="https://picsum.photos/400/200?random=33"><div class="lbl"><b>SURVIVAL</b><small>COMING SOON • Build + Survive</small></div></div>
+<div class="mode" onclick="selectMode(this,'SKYWARS')"><span class="tag soon">COMING SOON</span><img src="https://picsum.photos/400/200?random=44"><div class="lbl"><b>SKYWARS</b><small>COMING SOON • Sky Fight!</small></div></div>
+</div></div>
+
+<div class="card" style="margin-top:14px"><h3>RECENT PURCHASES</h3><div class="recent" id="recentList"></div><button onclick="addFakePurchase()" style="width:100%;border:2px dashed #000;background:#fff;padding:10px;border-radius:10px;font-weight:800;margin-top:8px;cursor:pointer">+ Apni Purchase Add Karo</button></div>
+</div>
+
+<div>
+<div class="card"><h3>CATEGORIES</h3><div class="catBtns"><button class="active" onclick="filterCat(this,'ALL')">ALL</button><button onclick="filterCat(this,'PACKAGES')">PACKAGES</button><button onclick="filterCat(this,'RANKS')">RANKS</button><button onclick="filterCat(this,'ITEMS')">ITEMS</button></div>
+<div class="shopGrid" id="shopGrid"></div>
+<div class="cart" id="cartBox">🛒 <b>Cart:</b> <span id="cartTxt">Kuch nahi hai — Upar se select karo!</span><br><button onclick="checkout()" style="background:#111;color:#fff;border:0;padding:9px 14px;border-radius:20px;font-weight:900;margin-top:8px;cursor:pointer">💳 Checkout — UPI se Pay Karo</button></div>
+</div>
+</div>
+</div>
+
+<div class="pkg"><span class="sale">-40% SALE!</span><h2>EMPEROR PACK 👑</h2><p>PACKAGE CONTENTS: Sabse OP Pack — Server ka Raja ban jao!</p><div class="pkgGrid"><div class="skinBox"><img src="https://mc-heads.net/avatar/Notch/150" id="emperorSkin" alt="Emperor"></div><div><div class="pkgList"><div><span>👑 EMPEROR Rank</span><span>✓</span></div><div><span>📦 Emperor Crate Key x5</span><span>x5</span></div><div><span>🔑 Mystery Crate Key</span><span>x3</span></div><div><span>💰 50,000 Coins</span><span>✓</span></div><div><span>✨ /fly + /god</span><span>✓</span></div><div><span>🎨 Custom Tag</span><span>✓</span></div></div><div class="priceRow"><div><small>₹1,999.00</small><b>₹1,199 PLN</b><br><span style="font-size:11px;color:#aaa">Ya ₹1,199 INR me lo!</span></div><button class="buyBtn" onclick="buyPack('EMPEROR PACK',1199)">BUY NOW →</button></div></div></div></div>
+
+<div class="voucher"><h2>REDEEM<br>VOUCHER</h2><p>ENTER YOUR USERNAME AND CODE<br>TO CLAIM YOUR IN-GAME REWARD!</p><input id="mcUser" placeholder="MINECRAFT USERNAME — e.g. Gudu_OP"><input id="voucherCode" placeholder="VOUCHER CODE — e.g. GUDU100"><button onclick="redeem()">🎁 REDEEM</button><div id="voucherMsg" style="background:#fff;color:#111;padding:10px;border-radius:8px;margin-top:10px;font-size:13px;display:none"></div><img src="https://mc-heads.net/body/Steve/150" alt="Steve"></div>
+
+<div class="card" style="margin-top:14px"><h3>HOW TO JOIN? — 3 STEP!</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px;text-align:center;font-size:12px"><div style="background:#dcfce7;padding:12px;border-radius:10px"><b style="font-size:22px">1️⃣</b><br><b>Minecraft Kholo</b><br>Version 1.20+</div><div style="background:#fef9c3;padding:12px;border-radius:10px"><b style="font-size:22px">2️⃣</b><br><b>IP Daalo</b><br>play.gudumc.fun</div><div style="background:#dbeafe;padding:12px;border-radius:10px"><b style="font-size:22px">3️⃣</b><br><b>Join Karo!</b><br>Anarchy me ghuso!</div></div></div>
+
+<div class="footer">© 2026 GUDU MC • Not affiliated with Mojang • Discord: discord.gg/gudumc • Made with ❤️ by Gudu</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let cart=[]; let selectedMode="ANARCHY";
+let products=[
+ {name:"EMPEROR PACK",cat:"PACKAGES",price:1199,emoji:"👑",desc:"Rank + 5 Keys + Coins"},
+ {name:"VIP RANK",cat:"RANKS",price:199,emoji:"⭐",desc:"VIP • /fly • Tag"},
+ {name:"MVP RANK",cat:"RANKS",price:399,emoji:"💎",desc:"MVP • All VIP + /god"},
+ {name:"EMPEROR RANK",cat:"RANKS",price:899,emoji:"👑",desc:"Top Rank • Sab kuch"},
+ {name:"CRATE KEY x5",cat:"ITEMS",price:149,emoji:"📦",desc:"5 Mystery Keys"},
+ {name:"COINS 50K",cat:"ITEMS",price:99,emoji:"💰",desc:"50,000 Coins"},
+ {name:"GOD MODE 30D",cat:"ITEMS",price:249,emoji:"⚡",desc:"30 Din God Mode"},
+ {name:"FLY 30D",cat:"ITEMS",price:129,emoji:"🕊️",desc:"30 Din Fly"},
+];
+let recent=[
+ {name:"Aarav_OP",item:"EMPEROR PACK",price:"₹1,199",skin:"Aarav"},
+ {name:"Gudu_YT",item:"MVP RANK",price:"₹399",skin:"Gudu"},
+ {name:"Kabir_123",item:"CRATE KEY x5",price:"₹149",skin:"Kabir"},
+ {name:"Sara_Plays",item:"VIP RANK",price:"₹199",skin:"Sara"},
+];
+function toast(m){let t=document.getElementById("toast");t.innerText=m;t.style.display="block";setTimeout(()=>t.style.display="none",3000);}
+function copyIP(){let ip=document.getElementById("serverIP").value;navigator.clipboard.writeText(ip).then(()=>toast("✅ IP Copy Ho Gaya! "+ip+" — Minecraft me paste karo!")).catch(()=>{let el=document.getElementById("serverIP");el.select();document.execCommand("copy");toast("✅ IP Copy Ho Gaya!");});}
+function selectMode(el,mode){document.querySelectorAll(".mode").forEach(m=>m.classList.remove("active"));el.classList.add("active");selectedMode=mode;copyIP();toast("🎮 "+mode+" select hua! IP copy ho gaya — Minecraft me join karo!");}
+function renderRecent(){document.getElementById("recentList").innerHTML=recent.map(r=>`<div class="pur"><img src="https://mc-heads.net/avatar/${r.skin}/100"><div><b>${r.name}</b><br><small>${r.item}</small></div><span>${r.price}</span></div>`).join("");}
+function renderShop(filter){
+ let list=filter==="ALL"?products:products.filter(p=>p.cat===filter);
+ document.getElementById("shopGrid").innerHTML=list.map((p,i)=>`<div class="shopItem" onclick="addToCart('${p.name}',${p.price},this)"><span>${p.emoji}</span><b>${p.name}</b><p>${p.desc}</p><b style="color:#22c55e">₹${p.price}</b><br><span style="font-size:11px;background:#111;color:#fff;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:6px">+ ADD</span></div>`).join("");
+}
+function filterCat(btn,cat){document.querySelectorAll(".catBtns button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderShop(cat);}
+function addToCart(name,price,el){cart.push({name,price});document.querySelectorAll(".shopItem").forEach(s=>s.classList.remove("active"));if(el)el.classList.add("active");updateCart();toast("🛒 "+name+" Cart me add ho gaya!");}
+function updateCart(){let total=cart.reduce((a,b)=>a+b.price,0);document.getElementById("cartTxt").innerHTML=cart.length?cart.map(c=>c.name+" — ₹"+c.price).join("<br>")+"<br><b>Total: ₹"+total+"</b>":"Kuch nahi hai — Upar se select karo!";}
+function checkout(){if(!cart.length){toast("🛒 Pehle kuch add karo!");return;}let total=cart.reduce((a,b)=>a+b.price,0);let upi=`upi://pay?pa=gudumc@upi&pn=Gudu%20MC&am=${total}&cu=INR&tn=${encodeURIComponent(cart.map(c=>c.name).join(","))}`;window.location.href=upi;toast("💳 UPI khul raha hai — ₹"+total+" pay karo!");setTimeout(()=>{toast("✅ Payment ke baad Discord pe screenshot bhejo — Rank mil jayega!");},2000);}
+function buyPack(name,price){cart=[{name,price}];updateCart();checkout();}
+function redeem(){
+ let user=document.getElementById("mcUser").value.trim();
+ let code=document.getElementById("voucherCode").value.trim().toUpperCase();
+ let msg=document.getElementById("voucherMsg");msg.style.display="block";
+ if(!user||!code){msg.innerHTML="⚠️ Username aur Code dono bharo!";return;}
+ if(code==="GUDU100"||code==="GUDU50"||code==="WELCOME"){
+  let reward=code==="GUDU100"?"💎 10,000 Coins + 2 Crate Keys":code==="GUDU50"?"💰 5,000 Coins":"🎁 VIP 7 Din Free!";
+  msg.innerHTML=`✅ <b>Reward Claim Ho Gaya!</b><br>${user} ko mila: <b>${reward}</b><br>Game me jaake <b>/claim</b> likho!`;
+  recent.unshift({name:user,item:"VOUCHER • "+code,price:"FREE",skin:user});renderRecent();
+  toast("🎉 Voucher Redeem Ho Gaya! "+reward);
+ } else {
+  msg.innerHTML="❌ <b>Galat Code!</b> Sahi code try karo: <b>GUDU100</b> (Demo ke liye)";
+  toast("❌ Galat Code! GUDU100 try karo!");
+ }
+}
+function addFakePurchase(){let name=prompt("Apna Minecraft Username likho:","Gudu_OP");if(!name)return;let item=prompt("Kya kharida?","VIP RANK");recent.unshift({name:name,item:item||"VIP RANK",price:"₹199",skin:name});renderRecent();toast("✅ Purchase add ho gayi!");}
+renderRecent();renderShop("ALL");
+// Online count badhta rahega — live jesa!
+setInterval(()=>{let c=parseInt(document.getElementById("onlineCount").innerText);c+=Math.floor(Math.random()*5)-2;if(c<470)c=470;if(c>550)c=550;document.getElementById("onlineCount").innerText=c;},3000);
+</script>
+</body>
+</html>
